@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project demonstrates a hands-on Microsoft Sentinel SOC lab focused on Windows security monitoring, log collection, KQL-based threat detection, analytics rules, and investigation workflows.
+This project demonstrates a hands-on Microsoft Sentinel SOC lab focused on Windows security monitoring, log collection, KQL-based threat detection, and investigation of Windows security events, with analytics rule functionality explored as part of the lab.
 
 The lab was built to simulate common SOC analyst activities such as monitoring failed logons, tracking account and administrator group changes, and investigating suspicious Windows security events.
 
@@ -85,7 +85,7 @@ SecurityEvent
 | where EventID in (4624, 4634, 4688, 4720, 4726, 4732, 4733)
 | project TimeGenerated, EventID, Account, Activity
 | sort by TimeGenerated asc
----
+```
 
 ## Lab Evidence and Screenshots
 
@@ -190,8 +190,25 @@ Future versions of this lab may include:
 * Automated response using playbooks
 * Additional attack simulations and detection scenarios
 
+## Challenges and Limitations
+
+During the lab, some Microsoft Sentinel Analytics functionality did not respond consistently in the Azure portal.
+
+The project therefore focused on validating log ingestion, investigating Windows Security Events, and developing KQL-based detection logic.
+
+The analytics and automated incident-generation portion can be expanded in a future version of the lab
 ## Project Status
 
 ✅ Core Microsoft Sentinel SIEM lab completed.
 
 The current project demonstrates log collection, security event monitoring, KQL threat detection, and investigation workflows. Additional SOC automation and advanced analytics capabilities may be added as the lab is expanded.
+
+## Conclusion
+
+This project provided hands-on experience with Microsoft Sentinel, Windows Security Event monitoring, Azure Monitor Agent, Data Collection Rules, Log Analytics, and KQL-based threat detection.
+
+The lab demonstrates a basic SOC workflow:
+
+Endpoint → Windows Security Logs → Microsoft Sentinel → KQL Detection → Investigation
+
+This project will continue to evolve as additional analytics, automation, and incident-response capabilities are added.
